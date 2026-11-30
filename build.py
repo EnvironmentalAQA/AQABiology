@@ -1,0 +1,285 @@
+"""Build the whole site.
+
+    python build.py                 # everything (12 mock papers per paper by default)
+    python build.py --no-pdf        # HTML only (fast)
+    python build.py --mocks 20      # more mock papers
+
+Inputs: bank/*.py (QUESTIONS, MCQS, ESSAYS, NOTES), bank/topics.py, data/past.json (tools/past.py),
+official-papers/ (tools/fetch_aqa.py), past/img (tools/past.py --crops).
+Output: site/  (never edit by hand)."""
+import argparse, importlib, json, os, pkgutil, re, shutil, sys
+from collections import Counter, defaultdict
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, ROOT)
+sys.stdout.reconfigure(encoding="utf-8")
+import bank
+from bank.topics import TOPICS, BY_SLUG, PAPERS, REQUIRED_PRACTICALS
+from gen import site, pdf, mocks, pastidx, markup
+from gen.model import Q, M, P, Essay, Note
+
+SITE = os.path.join(ROOT, "site")
+OFFICIAL = os.path.join(ROOT, "official-papers")
+
+
+def load_bank():
+    qs, ms, es, notes = [], [], [], {}
+    for m in pkgutil.iter_modules(bank.__path__):
+        if m.name in ("topics", "past_overrides"):
+            continue
+        mod = importlib.import_module(f"bank.{m.name}")
+        qs += getattr(mod, "QUESTIONS", [])
+        ms += getattr(mod, "MCQS", [])
+        es += getattr(mod, "ESSAYS", [])
+        for n in getattr(mod, "NOTES", []):
+            notes[n.topic] = n
+    return qs, ms, es, notes
+
+
+def validate(qs, ms, es, notes):
+    errs = []
+    ids = Counter([q.id for q in qs] + [m.id for m in ms] + [e.id for e in es])
+    errs += [f"duplicate id {i}" for i, n in ids.items() if n > 1]
+    for q in qs:
+        for t in [q.topic] + q.also:
+            if t not in BY_SLUG:
+                errs.append(f"{q.id}: unknown topic {t}")
+        if q.kind in ("comp", "data") and q.marks != 15:
+            errs.append(f"{q.id}: {q.kind} questions are 15 marks, not {q.marks}")
+        if q.kind == "comp" and not q.passage:
+            errs.append(f"{q.id}: comprehension without a passage")
+        if q.kind not in ("", "comp", "data"):
+            errs.append(f"{q.id}: kind {q.kind}")
+        for k, p in enumerate(q.parts, 1):
+            if p.marks <= 0:
+                errs.append(f"{q.id}.{k}: no marks")
+            if not p.ms:
+                errs.append(f"{q.id}.{k}: no mark scheme")
+            if not 1 <= p.d <= 5:
+                errs.append(f"{q.id}.{k}: difficulty {p.d}")
+            pts, _ = pdf.split_ms(p.ms)
+            if len(pts) < p.marks and not p.answer:
+                errs.append(f"{q.id}.{k}: {len(pts)} marking points for {p.marks} marks")
+            if re.search(r"\bHmm\b|TODO|\?\?", p.text + " ".join(p.ms)):
+                errs.append(f"{q.id}.{k}: unfinished text")
+    for m in ms:
+        if m.topic not in BY_SLUG:
+            errs.append(f"{m.id}: unknown topic {m.topic}")
+        if len(m.options) != 4 or len(set(m.options)) != 4:
+            errs.append(f"{m.id}: needs four different options")
+        if m.answer not in "ABCD" or len(m.answer) != 1:
+            errs.append(f"{m.id}: answer {m.answer}")
+        if not m.why:
+            errs.append(f"{m.id}: no explanation")
+    for e in es:
+        for t in e.topics:
+            if t not in BY_SLUG:
+                errs.append(f"{e.id}: unknown topic {t}")
+    for t in notes:
+        if t not in BY_SLUG:
+            errs.append(f"notes: unknown topic {t}")
+    if errs:
+        print("VALIDATION ERRORS:")
+        for e in errs:
+            print("  -", e)
+        sys.exit(1)
+
+
+def official_files():
+    out = {}
+    for n in os.listdir(OFFICIAL):
+        m = re.match(r"AQA-7402-([123])-(QP|MS|ER)-([A-Z0-9]+)\.pdf$", n)
+        if m:
+            out.setdefault((m.group(1), m.group(3)), {})[m.group(2)] = n
+    return out
+
+
+def q_text(q):
+    t = [q.intro] + q.passage + [p.text for p in q.parts]
+    return re.sub(r"\s+", " ", markup.plain(" ".join(x for x in t if x))).strip()
+
+
+def past_topic_marks(it):
+    """Marks of a real question per topic (each part counts for the topic it tests; untagged parts go to the main topic)."""
+    out = {}
+    main = it["topics"][0] if it["topics"] else None
+    for sb in it["subs"]:
+        t = sb.get("topic") or main
+        if t:
+            out[t] = out.get(t, 0) + sb["marks"]
+    for t in it["topics"]:      # hand overrides may name topics no part was tagged with
+        out.setdefault(t, 0)
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--no-pdf", action="store_true")
+    ap.add_argument("--mocks", type=int, default=12)
+    args = ap.parse_args()
+
+    qs, ms, es, notes = load_bank()
+    validate(qs, ms, es, notes)
+    print(f"Bank: {len(qs)} questions ({sum(q.marks for q in qs)} marks), {len(ms)} quick checks, {len(es)} essay titles, notes for {len(notes)} topics")
+    for d in ("topic", "paper", "mock", "pdf/topic", "pdf/mock", "official", "past", "fig"):
+        os.makedirs(os.path.join(SITE, d), exist_ok=True)
+    from gen.assets import CSS, JS
+    open(os.path.join(SITE, "style.css"), "w", encoding="utf-8").write(CSS)
+    open(os.path.join(SITE, "app.js"), "w", encoding="utf-8").write(JS)
+
+    # ---- official papers + crops
+    files = official_files()
+    for n in os.listdir(OFFICIAL):
+        if n.endswith(".pdf"):
+            src, dst = os.path.join(OFFICIAL, n), os.path.join(SITE, "official", n)
+            if not os.path.exists(dst) or os.path.getsize(dst) != os.path.getsize(src):
+                shutil.copy2(src, dst)
+    src_img = os.path.join(ROOT, "past", "img")
+    for n in os.listdir(src_img):
+        dst = os.path.join(SITE, "past", n)
+        if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(os.path.join(src_img, n)):
+            shutil.copy2(os.path.join(src_img, n), dst)
+    guides = [(n, g) for n, g in (("Essay guidance", "AQA-7402-ESSAY-GUIDE.pdf"), ("Marked example essays", "AQA-7402-ESSAY-GUIDE-APPX3.pdf"))
+              if os.path.exists(os.path.join(OFFICIAL, g))]
+
+    # ---- real AQA questions
+    past = pastidx.build()
+    order = site.SERIES_ORDER
+    past.sort(key=lambda it: (order.index(it["series"]), it["paper"], it["q"]))
+    past_by_topic = defaultdict(list)
+    for it in past:
+        for t in it["topics"]:
+            past_by_topic[t].append(it)
+    print(f"Real AQA questions: {len(past)} ({sum(1 for it in past if not it['topics'] and not it['essay'])} unclassified)")
+
+    # real essay titles join the bank's essays
+    from bank.essays import REAL_PLANS
+    for it in past:
+        if it["essay"]:
+            for j, s in enumerate(it["subs"], 1):
+                title = re.sub(r"^(EITHER|Either|OR|Or|or)\s+", "", s["text"]).strip().rstrip(".").replace(" .", "") + "."
+                eid = f"E-{it['series']}-{j}"
+                plan = REAL_PLANS.get(eid, ([], []))
+                es.append(Essay(eid, title, plan[0], plan[1], source=it["series"]))
+
+    # ---- topic pages + topic PDFs
+    by_q, by_m = defaultdict(list), defaultdict(list)
+    for q in qs:
+        by_q[q.topic].append(q)
+    for m in ms:
+        by_m[m.topic].append(m)
+    per_topic = {}
+    for t in TOPICS:
+        s = t["slug"]
+        tq = sorted(by_q[s], key=lambda q: (q.d, q.id))
+        tm = sorted(by_m[s], key=lambda m: (m.d, m.id))
+        tp = past_by_topic[s]
+        tes = [e for e in es if s in e.topics]
+        pdfs = []
+        if tq:
+            base = os.path.join(SITE, "pdf", "topic", s)
+            if not args.no_pdf:
+                title = f'{t["code"]} {t["name"]}'
+                tot = sum(q.marks for q in tq)
+                pdf.build_paper(base + "-QP.pdf", f"Topic questions: {title}", f"{len(tq)} questions · {tot} marks", 0, tot, tq, footer=f"7402 topic {t['code']}")
+                pdf.build_ms(base + "-MS.pdf", title, "Topic questions", tq, footer=f"7402 topic {t['code']} mark scheme")
+            pdfs = [("Topic questions (PDF)", f"pdf/topic/{s}-QP.pdf"), ("Mark scheme (PDF)", f"pdf/topic/{s}-MS.pdf")]
+        open(os.path.join(SITE, "topic", f"{s}.html"), "w", encoding="utf-8").write(site.topic_page(t, tq, tm, tp, notes.get(s), pdfs, tes))
+        per_topic[s] = {"q": len(tq), "m": len(tm), "past": len(tp), "notes": s in notes, "ids": [q.id for q in tq] + [m.id for m in tm] + [it["id"] for it in tp]}
+        print(f"  {t['code']:8s} {s:24s} {len(tq):3d} Q {len(tm):3d} checks {len(tp):3d} AQA {'notes' if s in notes else '-----'}")
+
+    # ---- mock papers
+    used = Counter()
+    mk_all = []
+    for p in (1, 2, 3):
+        for n in range(1, args.mocks + 1):
+            mk = mocks.assemble(p, n, qs, es, used)
+            if not mk["ok"] or mk["marks"] != PAPERS[p]["marks"]:
+                print(f"  ! Paper {p} set {n}: {mk['marks']} marks - the bank cannot fill this paper yet")
+                break
+            mk_all.append(mk)
+            info = PAPERS[p]
+            if not args.no_pdf:
+                base = os.path.join(SITE, "pdf", "mock", mk["id"])
+                pdf.build_paper(base + "-QP.pdf", f"Paper {p}", f"{info['long']} · practice set {n:02d}", info["minutes"], info["marks"],
+                                mk["questions"], mk["essays"], footer=f"{info['code']} practice set {n:02d}", paper=p)
+                pdf.build_ms(base + "-MS.pdf", f"Paper {p} practice set {n:02d}", f"{info['code']} · {info['marks']} marks", mk["questions"], mk["essays"],
+                             footer=f"{info['code']} practice set {n:02d} mark scheme")
+            open(os.path.join(SITE, "mock", mk["id"] + ".html"), "w", encoding="utf-8").write(site.mock_page(mk))
+        print(f"  Paper {p}: {len([m for m in mk_all if m['paper'] == p])} mock papers")
+
+    # ---- real papers by question
+    counts_series = Counter()
+    groups = defaultdict(list)
+    for it in past:
+        groups[(it["paper"], it["series"])].append(it)
+    for (p, s), its in groups.items():
+        its.sort(key=lambda it: it["q"])
+        counts_series[(p, s)] = len(its)
+        open(os.path.join(SITE, "paper", f"{p}-{s}.html"), "w", encoding="utf-8").write(site.paper_page(its, p, s))
+
+    # required practicals -> real questions that mention them
+    rp_kw = {1: r"rate of (an )?enzyme|enzyme-controlled|initial rate", 2: r"mitotic index|root tip|squash", 3: r"water potential of .*(tissue|potato|plant)|calibration curve",
+             4: r"permeab|beetroot|anthocyanin", 5: r"dissect", 6: r"aseptic|antimicrobial|antibiotic disc|agar plate", 7: r"chromatograph|rf value",
+             8: r"dcpip|dehydrogenase activity|chloroplast suspension|isolated chloroplasts", 9: r"respirometer|rate of respiration .*yeast|yeast .*respir",
+             10: r"choice chamber|maze", 11: r"colorimet.*glucose|glucose .*colorimet|calibration curve .*glucose", 12: r"quadrat|transect"}
+    past_by_rp = defaultdict(list)
+    for it in past:
+        txt = it["text"].lower()
+        for n, pat in rp_kw.items():
+            if re.search(pat, txt):
+                past_by_rp[n].append(it)
+
+    # ---- print images for the paper builder's PDF export (site/pdfdata/<id>.js)
+    from gen import qimages
+    pdir = os.path.join(SITE, "pdfdata")
+    os.makedirs(pdir, exist_ok=True)
+    nwrote = 0
+
+    def put(qid, data_json):
+        nonlocal nwrote
+        js = f'(window.PDFQ=window.PDFQ||{{}})["{qid}"]={data_json};' + chr(10)
+        path = os.path.join(pdir, qid + ".js")
+        if not os.path.exists(path) or open(path, encoding="utf-8").read() != js:
+            open(path, "w", encoding="utf-8").write(js)
+            nwrote += 1
+    srcdir = os.path.join(ROOT, "past", "pdfdata")
+    for it in past:
+        f = os.path.join(srcdir, it["id"] + ".json")
+        if os.path.exists(f):
+            put(it["id"], open(f, encoding="utf-8").read().strip())
+    for q in qs:
+        put(q.id, json.dumps(qimages.render(q), separators=(",", ":")))
+    print(f"Print data: {len(os.listdir(pdir))} questions ({nwrote} updated)")
+
+    # ---- quick-fire / search data
+    items = []
+    for q in qs:
+        papers = [p for p in (1, 2, 3) if mocks.eligible(q, p)] or [3]
+        items.append({"id": q.id, "k": "q", "p": papers, "t": [q.topic] + q.also, "d": q.d,
+                      "n": f"{BY_SLUG[q.topic]['code']} {q.title or BY_SLUG[q.topic]['name']} ({q.marks} marks)",
+                      "u": f"topic/{q.topic}.html#{q.id}", "s": q_text(q).lower(), "h": site.question_html(q, "Question", ""),
+                      "m": q.marks, "tm": {q.topic: q.marks}, "x": q.kind})
+    for m in ms:
+        items.append({"id": m.id, "k": "m", "p": list(BY_SLUG[m.topic]["papers"]), "t": [m.topic], "d": m.d, "n": f"{BY_SLUG[m.topic]['code']} quick check",
+                      "u": f"topic/{m.topic}.html#{m.id}", "s": markup.plain(m.stem + " " + " ".join(m.options)).lower(), "h": site.mcq_html(m, "Quick check", "")})
+    for it in past:
+        if it["essay"]:
+            continue
+        items.append({"id": it["id"], "k": "past", "p": [int(it["paper"])], "t": it["topics"], "d": it["diff"], "n": site.past_label(it),
+                      "u": f"paper/{it['paper']}-{it['series']}.html#{it['id']}", "s": it["text"].lower()[:700], "h": site.past_html(it, ""),
+                      "m": it["marks"], "tm": past_topic_marks(it)})
+    open(os.path.join(SITE, "data.js"), "w", encoding="utf-8").write(site.data_js(items))
+
+    # ---- top-level pages
+    counts = {"q": len(qs), "m": len(ms), "past": len(past), "mocks": len(mk_all), "essays": len(es)}
+    pages = {"index.html": site.index_page(counts, per_topic), "past.html": site.past_page(counts_series, files, guides),
+             "mocks.html": site.mocks_page(mk_all), "spec.html": site.spec_page(per_topic), "essays.html": site.essays_page(es, guides),
+             "practicals.html": site.practicals_page(past_by_rp, per_topic), "practice.html": site.practice_page(), "search.html": site.search_page(), "builder.html": site.builder_page(per_topic)}
+    for name, html in pages.items():
+        open(os.path.join(SITE, name), "w", encoding="utf-8").write(html)
+    print(f"Done -> {os.path.join(SITE, 'index.html')}")
+
+
+if __name__ == "__main__":
+    main()

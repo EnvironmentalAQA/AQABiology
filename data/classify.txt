@@ -1,0 +1,287 @@
+231 items; 3 unclassified; 164 with ER comments
+  0        skills                   primary   0  any   7
+  3.1.1    monomers                 primary   1  any   1
+  3.1.2    carbohydrates            primary   8  any  11
+  3.1.3    lipids                   primary   3  any   3
+  3.1.4.1  proteins                 primary   3  any   4
+  3.1.4.2  enzymes                  primary   5  any   7
+  3.1.5.1  nucleic-acids            primary   2  any   2
+  3.1.5.2  dna-replication          primary   1  any   2
+  3.1.6    atp                      primary   1  any   4
+  3.1.7    water                    primary   1  any   1
+  3.1.8    ions                     primary   0  any   1
+  3.2.1.1  eukaryotic-cells         primary   0  any   4
+  3.2.1.2  prokaryotes-viruses      primary   6  any  10
+  3.2.1.3  studying-cells           primary   4  any   7
+  3.2.2    cell-cycle               primary   6  any  10
+  3.2.3    membranes                primary   1  any   4
+  3.2.4    immunity                 primary  10  any  11
+  3.3.1    sa-volume                primary   1  any   2
+  3.3.2    gas-exchange             primary   7  any   9
+  3.3.3    digestion                primary   4  any   9
+  3.3.4.1  haemoglobin              primary   2  any   4
+  3.3.4.1  circulation              primary   4  any   8
+  3.3.4.2  plant-transport          primary   2  any   5
+  3.4.1    dna-chromosomes          primary   0  any   0
+  3.4.2    protein-synthesis        primary   6  any   8
+  3.4.3    meiosis                  primary   1  any   2
+  3.4.4    natural-selection        primary   4  any   5
+  3.4.5    taxonomy                 primary   4  any   6
+  3.4.6    biodiversity             primary   4  any   4
+  3.4.7    investigating-diversity  primary   0  any   1
+  3.5.1    photosynthesis           primary   7  any   9
+  3.5.2    respiration              primary   6  any   8
+  3.5.3    energy-ecosystems        primary   6  any  11
+  3.5.4    nutrient-cycles          primary   7  any   7
+  3.6.1.1  tropisms-taxes           primary   6  any   6
+  3.6.1.2  receptors                primary   4  any   6
+  3.6.1.3  heart-rate               primary   3  any   5
+  3.6.2.1  nerve-impulses           primary   3  any   5
+  3.6.2.2  synapses                 primary   7  any  11
+  3.6.3    muscle                   primary   7  any   8
+  3.6.4.1  homeostasis              primary   1  any   1
+  3.6.4.2  blood-glucose            primary   7  any   8
+  3.6.4.3  osmoregulation           primary   7  any  10
+  3.7.1    inheritance              primary  12  any  14
+  3.7.2    hardy-weinberg           primary   2  any   7
+  3.7.3    speciation               primary   5  any   6
+  3.7.4    populations-ecosystems   primary   8  any  13
+  3.8.1    gene-mutation            primary   3  any   6
+  3.8.2.1  stem-cells               primary   4  any   6
+  3.8.2.2  gene-regulation          primary   3  any   3
+  3.8.2.3  cancer                   primary   8  any  11
+  3.8.3    genome-projects          primary   1  any   3
+  3.8.4.1  recombinant-dna          primary   8  any  13
+  3.8.4.2  dna-probes               primary   2  any   5
+  3.8.4.3  fingerprinting           primary   1  any   2
+1-SPEC-01 ['enzymes'] | reaction. At each temperature, he started the reaction using the same concentration of substrate. Figure 1 shows his results. This source has been rem
+1-SPEC-02 ['gas-exchange'] | Describe how oxygen in the air reaches capillaries surrounding alveoli in the lungs. not Details of breathing are required. [Extra space] Forced expir
+1-SPEC-03 ['carbohydrates'] | a community. What is the difference between these two measures of biodiversity? Scientists investigated the biodiversity of butterflies in a rainfores
+1-SPEC-04 ['carbohydrates'] | Figure 3 shows part of a starch molecule and part of a cellulose molecule. Explain the difference in the structure of the starch molecule and the cell
+1-SPEC-05 ['taxonomy', 'membranes'] | . Contrast the processes of facilitated diffusion and active transport [Extra space] Students investigated the uptake of chloride ions in barley plant
+1-SPEC-06 ['taxonomy', 'natural-selection'] | biologists. Table 2 Name of taxon Taxon Domain Eukaryota Animalia Chordata Aves Passeriformes Muscicapidae Genus Species Table 2 Complete by filling t
+1-SPEC-07 ['immunity'] | Figure 5 shows a test that has been developed to find out if a person has antibodies to the human immunodeficiency virus (HIV) antigen. Figure 5 HIV a
+1-SPEC-08 ['nucleic-acids'] | Draw a box around a single nucleotide. Table 4 shows the percentage of bases in each of the strands of a DNA molecule. Table 4 DNA strand Percentage o
+1-SPEC-09 ['plant-transport'] | Describe the mass flow hypothesis for the mechanism of translocation in plants. [Extra space] Scientists measured translocation in the phloem of trees
+1-SPEC-10 ['cell-cycle'] | This source has been removed due to third-party copyright restrictions. A E D. Place stages to in the correct order. Start with stage D To obtain thes
+1-SPEC-11 ['protein-synthesis', 'digestion'] | Describe how mRNA is produced in the nucleus of a cell. [Extra space] Describe the structure of proteins. [Extra space] Question 11 continues on the n
+1-NOV20-01 ['membranes', 'atp', 'digestion', 'proteins'] | shows a cell from the lining of the ileum specialised for absorption of products of digestion. SGLT1 is a carrier protein found in the cell-surface me
+1-NOV20-02 ['lipids', 'digestion'] | To study lipid digestion, a scientist placed a tube into the gut of a healthy 20-year-old man. The end of the tube passed through the stomach but did 
+1-NOV20-03 ['circulation'] | Figure 3 shows pressure and blood flow during the cardiac cycle in a dog. Figure 3 P Figure 3 At on , the pressure in the left ventricle is increasing
+1-NOV20-04 ['water'] | Anthocyanins are coloured pigments found in the cell vacuole of some plant cells. Anthocyanins cannot move across undamaged cell membranes. A student 
+1-NOV20-05 ['dna-replication'] | Describe the role of DNA polymerase in the semi-conservative replication of DNA. Figure 5 shows the percentage of rat cells undergoing DNA replication
+1-NOV20-06 ['gas-exchange'] | Particulate matter is solid particles and liquid particles suspended in air. Polluted air box contains more particulate matter than clean air. A high 
+1-NOV20-07 ['immunity', 'carbohydrates'] | Alpha-gal is a disaccharide found in red meat. Alpha-gal is made of two galactose molecules. Galactose has the chemical formula C H O 6 12 6 Give the 
+1-NOV20-08 ['prokaryotes-viruses', 'taxonomy', 'investigating-diversity'] | box Table 2 three Complete to show differences between DNA in the nucleus of a plant cell and DNA in a prokaryotic cell. Table 2 DNA in the nucleus of
+1-NOV20-09 ['gas-exchange', 'plant-transport', 'skills'] | box Scientists investigated stomatal density on leaves of one species of tree. Figure 9 shows three examples of the square fields of view the scientis
+1-NOV20-10 ['protein-synthesis'] | Describe how mRNA is formed by transcription in eukaryotes. box Describe how a polypeptide is formed by translation of mRNA. box Question 10 continues
+1-NOV21-01 ['enzymes', 'atp'] | and Describe the induced-fit model of enzyme action how an enzyme acts as a catalyst. Scientists investigated the action of the enzyme ATP synthase. T
+1-NOV21-02 ['gas-exchange'] | Explain the advantage for larger animals of having a specialised system that box facilitates oxygen uptake. shows two models of oxygen uptake found in
+1-NOV21-03 ['protein-synthesis'] | amino acid is added to a polypeptide that is being formed at a Describe how one box ribosome during translation. Question 3 continues on the next page
+1-NOV21-04 ['circulation'] | A student dissected an organ from a mammal to observe blood vessels. box He dissected a slice of the organ and identified two blood vessels. shows a p
+1-NOV21-05 ['studying-cells', 'ions'] | Describe how a sample of chloroplasts could be isolated from leaves. box Scientists grew two groups of plants: box control plants with all the inorgan
+1-NOV21-06 ['cell-cycle'] | shows the mean distance between centromeres and the poles (ends) of the Figure 7 box spindle during mitosis. Figure 7 Calculate the rate of movement o
+1-NOV21-07 ['immunity'] | ADCs are molecules made of a monoclonal antibody linked to a cancer drug. shows how an ADC enters and kills a tumour cell. Figure 8 The process of ent
+1-NOV21-08 ['lipids'] | Describe how a triglyceride molecule is formed. box shows some properties of four fatty acids. Table 5 box Table 5 Number of Number of double bonds ca
+1-NOV21-09 ['carbohydrates', 'cell-cycle'] | ( ) box Complete with ticks to show which elements are found in the following Table 7  biological molecules. Table 7 Element Biological molecules Car
+1-NOV21-10 ['prokaryotes-viruses'] | Describe the structure of DNA. box and five Name describe ways substances can move across the cell-surface box membrane into a cell. Question 10 conti
+1-JUN22-01 ['biodiversity'] | Describe the structure and function of the nucleus. Question 1 continues on the next page Name the main polymer that forms the following cell walls. b
+1-JUN22-02 ['natural-selection'] | is a bacterial species that causes disease in humans. Clostridium difficile box Antibiotic-resistant strains of have become a common cause of infectio
+1-JUN22-03 ['prokaryotes-viruses', 'immunity'] | two all not Give features of prokaryotic cells that are features of eukaryotic cells. box 1 2 Many multicellular organisms produce antimicrobial polyp
+1-JUN22-04 ['cell-cycle', 'meiosis'] | Describe viral replication. box Table 2 Complete by putting a tick ( ) where the feature is part of a cell cycle  involving mitosis or a cell cycle i
+1-JUN22-05 ['proteins'] | P Q Two enzymes, and , are proteins with quaternary structure which catalyse the box same reaction, but they have different amino acid sequences. quat
+1-JUN22-06 ['plant-transport'] | box at high tide. Scientists investigated the rate of transpiration in a mangrove tree. Figure 9 shows the scientists’ results. Figure 9 Figure 9 Expl
+1-JUN22-07 ['protein-synthesis', 'eukaryotic-cells'] | Table 3 three Complete to give differences between DNA molecules and box tRNA molecules. Table 3 DNA molecules tRNA molecules Scientists investigated 
+1-JUN22-08 ['gas-exchange', 'sa-volume'] | Figure 11 shows images of gills from two fish as seen through an optical microscope. box C Image shows gills from a fish with healthy gills. D Image s
+1-JUN22-09 ['carbohydrates', 'digestion'] | Describe the transport of carbohydrate in plants. box Question 9 continues on the next page Compare and contrast the structure of starch and the struc
+1-JUN23-01 ['prokaryotes-viruses'] | structural features found in virus particles describe the function Give the three all and of these features. of one 1 2 3 one Function of named featur
+1-JUN23-02 ['carbohydrates', 'plant-transport', 'gas-exchange'] | Chitin is a polysaccharide. The chitin monomer is a β-glucose molecule with one OH box group replaced by an NHCOCH group. NHCOCH can be represented by
+1-JUN23-03 ['natural-selection', 'eukaryotic-cells'] | The human disease, malaria, is caused by infection with a single-celled eukaryotic box organism. shows a diagram of , one of the species that can caus
+1-JUN23-04 ['immunity', 'digestion'] | Some hospital patients suffer from diarrhoea caused by infection with the bacterium box . The bacteria release toxins. These toxins cause the C. diffi
+1-JUN23-05 ['natural-selection', 'skills'] | A student investigated the use of cinnamon oil as an antimicrobial substance. box She investigated the effect of cinnamon oil on the growth of five di
+1-JUN23-06 ['taxonomy', 'prokaryotes-viruses', 'studying-cells'] | Define genome and proteome. box Genome Proteome The classification system used in the early 20th century grouped different species of bacteria accordi
+1-JUN23-07 ['haemoglobin'] | Carbon monoxide (CO) is released during incomplete combustion of fossil fuels. box shows the dissociation curve for oxyhaemoglobin when: Figure 7 expo
+1-JUN23-08 ['enzymes', 'cell-cycle'] | Scientists investigated a drug called MiTMAB as a treatment for cancer. MiTMAB box inhibits cytokinesis. shows drawings of cancer cells seen with an o
+1-JUN23-09 ['immunity', 'circulation'] | Dengue fever is a human disease caused by the dengue virus. box Scientists designed an ELISA test to detect antibodies to the dengue virus in a patien
+1-JUN23-10 ['monomers'] | Describe how a quaternary protein is formed from its monomers. box Do not include the process of translation in your answer. Describe the structure of
+1-JUN24-01 ['lipids'] | Figure 1 shows the structure of a fatty acid molecule and the structure of a glycerol molecule. Figure 1 Figure 1 draw a circle and On , around the pa
+1-JUN24-02 ['digestion', 'membranes'] | Describe the processes of facilitated diffusion and active transport. box Facilitated diffusion Active transport What are microvilli? Question 2 conti
+1-JUN24-03 ['gas-exchange', 'studying-cells', 'skills'] | Describe how we breathe in. box A scientist prepared alveolar tissue to view using an optical microscope. The scientist cut very thin slices of the al
+1-JUN24-04 ['carbohydrates', 'membranes'] | Molasses is a solution obtained from sugar beet plants. The sugars present in box molasses are sucrose, glucose and fructose. Give the number of diffe
+1-JUN24-05 ['cell-cycle', 'skills'] | and Describe the appearance behaviour of chromosomes during prophase and during box anaphase of mitosis. Prophase Anaphase A scientist used an optical
+1-JUN24-06 ['protein-synthesis', 'enzymes'] | three Give structural differences between an mRNA molecule and a tRNA molecule. box mRNA tRNA Table 3 shows mRNA codons and the amino acid coded by ea
+1-JUN24-07 ['proteins'] | box apple tissue. When apple tissue is exposed to air, PPO catalyses a reaction between colourless phenol compounds in apple tissue and oxygen. Figure
+1-JUN24-08 ['circulation'] | two Give structural features of an aorta wall and explain how they are related to the box function of an aorta. 1 2 Question 8 continues on the next p
+1-JUN24-09 ['taxonomy'] | Courtship behaviour in the frog species, , involves male frogs Xenopus laevis box calling to: attract sexually active females – these are advertisemen
+1-JUN24-10 ['studying-cells', 'eukaryotic-cells'] | and Describe and explain how you would use cell fractionation ultracentrifugation to box obtain a sample of nuclei from muscle tissue. Describe the ro
+1-JUN25-01 ['digestion'] | The digestion and absorption of lipids involves: emulsification by bile salts • micelles. • Explain each of the following. The importance of emulsific
+1-JUN25-02 ['enzymes', 'protein-synthesis'] | Describe how mRNA is obtained from pre-mRNA. box Describe how RNA polymerase joins RNA nucleotides. Question 2 continues on the next page Figure 1 sho
+1-JUN25-03 ['enzymes', 'carbohydrates'] | Table 1 by adding a tick ( ) if the feature is present in the biological Complete box  molecules. Table 1 Biological molecule Feature Glycogen Sucros
+1-JUN25-04 ['studying-cells', 'prokaryotes-viruses'] | three some not structures that are found in prokaryotic cells but are found in Name box all prokaryotic cells. 1 2 3 Table 3 shows the resolution of t
+1-JUN25-05 ['atp', 'enzymes'] | Pears are a type of fruit. box When pears ripen, the: fructose concentration increases in cell vacuoles • volume of cell vacuoles increases. • Figure 
+1-JUN25-06 ['haemoglobin', 'gas-exchange'] | Crab blood contains the respiratory pigment haemocyanin. box Figure 3 shows the dissociation curve for oxyhaemocyanin in a species of crab at two temp
+1-JUN25-07 ['meiosis', 'cell-cycle'] | Figure 7 shows how human sperm cells are produced in the testes from diploid A box 1 epithelial cells. Figure 7 Figure 7 Use to calculate the minimum 
+1-JUN25-08 ['natural-selection', 'prokaryotes-viruses', 'cell-cycle'] | Strains of bacteria with antibiotic resistance are common in hospitals. box Use your knowledge of selection to explain why. Antibiotic resistance alle
+1-JUN25-09 ['studying-cells'] | Scientists investigated chloroplasts taken from leaf cells of the species box . Nicotiana tabacum The scientists took chloroplasts from leaf cells of 
+1-JUN25-10 ['protein-synthesis', 'circulation', 'eukaryotic-cells'] | Describe the roles of ribosomes, tRNA and ATP in the process of translation. box Question 10 continues on the next page and explain the adaptations of
+2-SPEC-01 ['muscle'] | consumption in aerobic respiration by seeds. A For the first 10 minutes, the tap attached to tube was left open and the B syringe from tube was remove
+2-SPEC-02 [] | [Extra space] two ATP is an energy source used in many cell processes. Give ways in which ATP is a suitable energy source for cells to use. 1 2
+2-SPEC-03 ['inheritance', 'receptors'] | In fruit flies, the genes for body colour and wing length are linked. Explain what this means. A scientist investigated linkage between the genes for 
+2-SPEC-04 ['receptors', 'nerve-impulses'] | fingertip. She used microelectrodes to measure the maximum membrane potential of a Pacinian corpuscle and its sensory neurone when different pressures
+2-SPEC-05 ['recombinant-dna'] | Scientists have produced genetically modified (GM) silkworms that contain a gene from a spider. The GM silkworms secrete fibres made of spider web pro
+2-SPEC-06 ['hardy-weinberg'] | Malaria is a disease that is spread by insects called mosquitoes. In Africa, DDT is a pesticide used to kill mosquitoes, to try to control the spread 
+2-SPEC-07 ['osmoregulation'] | Osmoreceptors are specialised cells that respond to changes in the water potential of the blood. Give the location of osmoreceptors in the body of a m
+2-SPEC-08 ['photosynthesis'] | Chloroplasts contain chlorophyll a and chlorophyll b. Scientists found tobacco plants with a mutation that caused them to make more chlorophyll b than
+2-SPEC-09 ['cancer'] | Explain how the methylation of tumour suppressor genes can lead to cancer. [Extra space] Scientists investigated a possible relationship between the p
+2-SPEC-10 ['muscle', 'respiration', 'genome-projects', 'gene-mutation'] | Read the following passage carefully. A large and growing number of disorders are now known to be due to types of mitochondrial disease (MD). MD often
+2-JUN17-01 ['blood-glucose'] | Describe the role of receptors and of the nervous system in this process. AMP-activated protein kinase (AMPK) is an enzyme that regulates a number of 
+2-JUN17-02 ['populations-ecosystems', 'recombinant-dna'] | Dengue is a serious disease that is caused by a virus. The virus is carried from one person to another by a mosquito, . One method used to try to Aede
+2-JUN17-03 ['respiration'] | Scientists investigated the effect of regular exercise on skeletal muscle fibres in mice. The scientists compared the muscle fibres of mice after six 
+2-JUN17-04 ['photosynthesis'] | A student isolated chloroplasts from spinach leaves into a solution to form a chloroplast suspension. He used the chloroplast suspension and DCPIP sol
+2-JUN17-05 ['nutrient-cycles', 'energy-ecosystems'] | Arbuscular mycorrhiza fungi (AMF) are fungi which grow on, and into, the roots of plants. AMF can increase the uptake of inorganic ions such as phosph
+2-JUN17-06 ['blood-glucose', 'stem-cells'] | Each year, a few people with type I diabetes are given a pancreas transplant. Pancreas transplants are not used to treat people with type II diabetes.
+2-JUN17-07 ['inheritance', 'hardy-weinberg'] | What is meant by the term phenotype? The inheritance of fruit colour in summer squash plants is controlled by two genes, A B and . Each gene has two a
+2-JUN17-08 ['recombinant-dna'] | One way to detect and measure accurately the amount of RNA in a tissue sample is by RT-PCR (reverse transcriptase-polymerase chain reaction). RT-PCR u
+2-JUN17-09 ['speciation'] | What is a gene pool? Lord Howe Island in the Tasman Sea possesses two species of palm tree which have arisen via sympatric speciation. The two species
+2-JUN17-10 ['gene-mutation', 'synapses', 'dna-probes'] | Alzheimer’s disease (AD) is a non-reversible brain disorder that develops over a number of years. At the start of 2014 the number of Americans with AD
+2-JUN18-01 ['photosynthesis'] | Heat stress is a condition that often occurs in plants exposed to high temperatures for a prolonged period of time. Heat stress is a major factor in l
+2-JUN18-02 ['cancer'] | There are different types of gene mutation. incorrectly Put a tick ( ) in the box next to the statement which describes the effect  of the mutation i
+2-JUN18-03 ['respiration'] | Yeast cells can respire aerobically or anaerobically. A student used the apparatus Figure 3 shown in to measure the rate of respiration in yeast. She:
+2-JUN18-04 ['populations-ecosystems', 'energy-ecosystems'] | Scientists investigated the process of succession on sand dunes. They measured the percentage cover of different species of plants on sand dunes of di
+2-JUN18-05 ['osmoregulation'] | Furosemide and CVT are drugs used to remove excess fluid from the body. box Scientists investigated the effect of these drugs on the volume of urine p
+2-JUN18-06 ['inheritance'] | In genetic crosses, the observed phenotypic ratios obtained in the offspring are often not the same as the expected ratios. two Suggest reasons why. 1
+2-JUN18-07 ['synapses'] | Dopamine is a neurotransmitter released in some synapses in the brain. The transmission of dopamine is similar to that of acetylcholine. Dopamine stim
+2-JUN18-08 ['gene-regulation', 'recombinant-dna', 'fingerprinting'] | What is meant by a genome? Chromatin immunoprecipitation is one method to determine where a transcription Figure 8 factor binds to DNA. The principle 
+2-JUN18-09 ['gene-mutation'] | Lactose is the main sugar in milk and is hydrolysed by the enzyme lactase. Lactase is essential to newborn mammals as milk is their only source of foo
+2-JUN18-10 ['stem-cells'] | Read the following passage. Complete achromatopsia is a form of complete colour blindness. It is caused by having only rods and no functional cone cel
+2-JUN19-01 ['populations-ecosystems', 'energy-ecosystems'] | Succession occurs in natural ecosystems. Describe and explain how succession occurs. Figure 1 shows percentages of energy transferred from sunlight to
+2-JUN19-02 ['recombinant-dna', 'stem-cells'] | Sickle cell disease (SCD) is a group of inherited disorders. People with SCD have box sickle-shaped red blood cells. A single base substitution mutati
+2-JUN19-03 ['tropisms-taxes'] | A student investigated the effects of indoleacetic acid (IAA) on the growth of box oat seedlings (young plants). The student: removed the shoot tip fr
+2-JUN19-04 ['muscle', 'respiration'] | Scientists investigated the effect of a decrease in pH on muscle contraction. The box scientists did the investigation with four different preparation
+2-JUN19-05 ['blood-glucose'] | Describe the role of glucagon in gluconeogenesis. box not Do include in your answer details on the second messenger model of glucagon action. The gene
+2-JUN19-06 ['inheritance'] | G In fruit flies, a gene for body colour has a dominant allele for grey body, , and a box g recessive allele for black body, . R A gene for eye colour
+2-JUN19-07 ['photosynthesis'] | In photosynthesis, which chemicals are needed for the light-dependent reaction? box one Tick ( ) box.  Reduced NADP, ADP, Pi, water and oxygen. NADP,
+2-JUN19-08 ['dna-probes'] | What is a DNA probe? box DNA probes are used to detect specific base sequences of DNA. Figure 6 The process is shown in . Figure 6 Describe how the DN
+2-JUN19-09 ['inheritance'] | The sundew is a small flowering plant, growing in wet habitats such as bogs and box marshes. The soil in bogs and marshes is acidic and has very low c
+2-JUN19-10 ['nerve-impulses', 'heart-rate', 'inheritance', 'synapses'] | Guillain–Barré syndrome is a rare disease in which the immune system box damages the myelin sheath of neurones. Myelin sheath damage can cause a range
+2-NOV20-01 ['receptors'] | The iris in the human eye is a muscular structure. The iris changes the size of the pupil. Figure 1 shows the muscles in the iris. Figure 1 Figure 1 S
+2-NOV20-02 ['gene-regulation'] | Testosterone is a steroid hormone that belongs to a group of male sex hormones box called androgens. Steroid hormones are hydrophobic. Explain why ste
+2-NOV20-03 ['energy-ecosystems', 'photosynthesis'] | Figure 2 shows one type of calorimeter. box Figure 2 A calorimeter can be used to determine the chemical energy store of biomass. A known mass of biom
+2-NOV20-04 ['osmoregulation'] | Figure 3 shows the banding pattern of a single sarcomere. box Figure 3 Figure 3 Explain the banding pattern shown in . Creatinine is produced in muscl
+2-NOV20-05 ['synapses'] | Describe the sequence of events involved in transmission across a box cholinergic synapse. not Do include details on the breakdown of acetylcholine in
+2-NOV20-06 ['inheritance', 'hardy-weinberg'] | Mutation is one cause of genetic variation in organisms. box two Give other causes of genetic variation. 1 2 T t In a species of flowering plant, the 
+2-NOV20-07 ['nutrient-cycles', 'energy-ecosystems'] | A scientist investigated the effects of different fertilisers on the growth of box spinach plants. The scientist: set up a large sample of identical p
+2-NOV20-08 ['stem-cells', 'osmoregulation'] | Alport syndrome (AS) is an inherited disorder that affects kidney glomeruli of both box men and women. Affected individuals have proteinuria (high qua
+2-NOV20-09 ['recombinant-dna'] | A scientist produced transgenic zebrafish. box She obtained a gene from silverside fish. The gene codes for a growth hormone (GH). She inserted copies
+2-NOV20-10 ['heart-rate'] | Read the following passage. box North American black bears can hibernate for up to 7 months without food or water. The bears survive using the fat sto
+2-NOV21-01 ['respiration'] | Describe the process of glycolysis. Malonate inhibits a reaction in the Krebs cycle. Explain why malonate would decrease the uptake of oxygen in a res
+2-NOV21-02 ['nerve-impulses'] | Explain how a resting potential is maintained across the axon membrane in a box neurone. Explain why the speed of transmission of impulses is faster a
+2-NOV21-03 ['tropisms-taxes'] | Figure 1 shows an investigation into growth factors in plants. box Figure 1 Use your knowledge of indoleacetic acid (IAA) to explain the growth curvat
+2-NOV21-04 ['inheritance'] | In fruit flies, males have the sex chromosomes XY and the females have XX. box In fruit flies, a gene for eye colour is carried on the X chromosome. T
+2-NOV21-05 ['blood-glucose'] | Neonatal diabetes is a disease that affects newly born children. The disease is box caused by a change in the amino acid sequence of insulin. This cha
+2-NOV21-06 ['stem-cells', 'cancer'] | Myelodysplastic syndromes (MDS) are a group of malignant cancers. In MDS, the box bone marrow does not produce healthy blood cells. Haematopoietic ste
+2-NOV21-07 ['gene-regulation'] | Hepatitis B is a life-threatening liver infection caused by the hepatitis B virus (HBV). box Figure 7 shows the structure of HBV. Figure 7 HBV infects
+2-NOV21-08 ['recombinant-dna'] | Describe and explain how the polymerase chain reaction (PCR) is used to amplify a box DNA fragment. Figure 9 shows the number of DNA molecules produce
+2-NOV21-09 ['populations-ecosystems'] | A coral reef is an underwater ecosystem formed as a ridge of mainly calcium box carbonate deposits. Algae are photosynthesising organisms. Some algae 
+2-NOV21-10 ['populations-ecosystems', 'speciation'] | Read the following passage. box Lake Malawi in East Africa has more species of fish than any other lake in the world. Many of these species have evolv
+2-JUN22-01 ['photosynthesis', 'energy-ecosystems'] | In the following passage the numbered spaces can be filled with biological terms. During photosynthesis, plants produce (1) compounds which contain ca
+2-JUN22-02 ['energy-ecosystems'] | Put a tick ( ) in the box next to the equation that shows how the net production of box consumers, , can be calculated where N represents the chemical
+2-JUN22-03 ['nutrient-cycles'] | Nitrogen-fixing bacteria such as use the enzyme box Azotobacter chroococcum nitrogenase to produce ammonia from nitrogen gas in the air. can A. chrooc
+2-JUN22-04 ['respiration'] | Put a tick ( ) in the box next to the process that occurs in anaerobic respiration but box not does occur in aerobic respiration. Phosphorylation of g
+2-JUN22-05 ['speciation'] | Lemurs are small mammals. Lemurs live in trees and feed on leaves and fruit. box Scientists used a computer program to predict the expected distributi
+2-JUN22-06 ['inheritance'] | In humans, the ABO blood groups and Rhesus blood groups are under box genetic control. The inheritance of the ABO blood groups is controlled by I I I 
+2-JUN22-07 ['synapses', 'muscle'] | two Give reasons why transmission across a cholinergic synapse is unidirectional. box 1 2 Figure 4 shows the changes in membrane potential in a postsy
+2-JUN22-08 ['blood-glucose'] | Scientists investigated the production of laboratory rats with the characteristics of box type II diabetes. The scientists used the following method. 
+2-JUN22-09 ['osmoregulation'] | Name the part of the body which releases antidiuretic hormone (ADH) into the blood. box Alcohol decreases the release of ADH into the blood. two Sugge
+2-JUN22-10 ['cancer', 'dna-probes'] | Read the following passage. box and are human genes that code for tumour suppressor BRCA1 BRCA2 proteins. Mutations in and can cause cancer. Specific 
+2-JUN23-01 ['photosynthesis'] | A student used chromatography to separate the different photosynthetic pigments in a chlorophyll solution. She had the following materials. Chromatogr
+2-JUN23-02 ['synapses'] | Glutamate is a neurotransmitter involved in the transmission of nerve impulses from box pain receptors to the brain. Ziconotide is a drug that can red
+2-JUN23-03 ['nutrient-cycles'] | shows part of a phosphorus cycle, including the mass of phosphorus in Figure 1 box two stores. Figure 1 One teragram (Tg) is 1 × 10 grams. 12 The supp
+2-JUN23-04 ['inheritance'] | In cats, males are XY and females are XX. A gene on the X chromosome controls fur box codes for ginger fur and the allele codes for black fur. colour 
+2-JUN23-05 ['speciation', 'receptors'] | shows the wavelengths of light absorbed by three types of photoreceptor Figure 3 box found in the human retina. Figure 3 and your knowledge of colour 
+2-JUN23-06 ['osmoregulation'] | Describe and explain how features of the cells in the proximal convoluted tubule three box allow the rapid reabsorption of glucose into the blood. 1 2
+2-JUN23-07 ['energy-ecosystems', 'populations-ecosystems'] | In the following passage, the numbered spaces can be filled with biological terms. box An ecosystem supports a certain size of population of a species
+2-JUN23-08 ['blood-glucose', 'cancer'] | The gene codes for a protein called K-Ras. The protein relays signals from box KRAS outside a cell to a cell’s nucleus, stimulating cell division. An 
+2-JUN23-09 ['fingerprinting', 'recombinant-dna'] | Short tandem repeats (STRs) are short sequences of DNA, usually 2 to 7 base pairs. box STRs are repeated a number of times, one after another. For exa
+2-JUN23-10 ['muscle', 'heart-rate', 'blood-glucose'] | Read the following passage. box ATP is essential for muscle contraction. The concentration of ATP in skeletal muscle is approximately 5 × 10 mmol g . 
+2-JUN24-01 ['synapses'] | shows a drawing of a neuromuscular junction. Figure 1 Figure 1 to . Name the parts labelled A D A B C D Following the release of acetylcholine into a 
+2-JUN24-02 ['muscle'] | shows part of a relaxed myofibril. Figure 2 box Figure 2 has 34 sarcomeres. The myofibril represented in Figure 2 The length of every sarcomere is 2 µ
+2-JUN24-03 ['photosynthesis'] | A biologist investigated photosynthesis. They: box measured the percentage of light absorbed by a plant when it was exposed to • different wavelengths
+2-JUN24-04 ['inheritance', 'hardy-weinberg'] | , and a In fruit flies, a gene for body colour has a dominant allele for grey body, G box . recessive allele for black body, g Explain how you would d
+2-JUN24-05 [] | A weed is a plant growing where it is not wanted. Fat hen is a weed which grows in box some crop fields. of fat hen plants in a field. Describe how yo
+2-JUN24-06 ['heart-rate', 'skills'] | Describe the myogenic stimulation of the heart and how the regular contraction of the box atria and ventricles is coordinated. include the autonomic n
+2-JUN24-07 ['recombinant-dna'] | H1 and dIII are both restriction endonucleases. Hin Bam box shows the positions where these enzymes cut a linear molecule of DNA. Figure 4 Figure 4 we
+2-JUN24-08 ['tropisms-taxes'] | Plant cells are surrounded by a rigid cell wall. Cell wall plasticity refers to the ability of box a cell wall to stretch permanently. IAA is a growth
+2-JUN24-09 ['blood-glucose'] | A person with diabetes is in diabetes remission if their blood glucose concentration is box below the diabetes threshold concentration for at least 3 
+2-JUN24-10 ['speciation', 'populations-ecosystems'] | Read the following passage. box The wall gecko is a medium-sized lizard. In an isolated habitat of southern Italy, the wall gecko shows phenotypic div
+2-JUN25-01 ['respiration'] | In the following passage, the numbered spaces can be filled with biological terms. Glycolysis is the first stage of respiration. It occurs in the (1) 
+2-JUN25-02 ['homeostasis', 'osmoregulation'] | What term is used to describe the maintenance of a stable internal environment? box A high blood glucose concentration can cause dehydration of body c
+2-JUN25-03 ['energy-ecosystems'] | A student determined the dry mass of lettuce leaves. The equipment used was an box oven and a weighing balance. Describe how the student could use thi
+2-JUN25-04 ['recombinant-dna', 'gene-mutation'] | People with the inherited blood disorder haemophilia A (HA) have a reduced ability to box clot blood. One variant of HA is due to an inversion mutatio
+2-JUN25-05 ['inheritance'] | phenotype . Explain what is meant by the term box In genetic crosses, the observed phenotypic ratios obtained in the offspring are often not the same 
+2-JUN25-06 ['nerve-impulses', 'synapses'] | Figure 2 shows a drawing of a myelinated motor neurone. box Figure 2 A D Name the parts labelled to . A B C D Osmotic demyelination syndrome (ODS) res
+2-JUN25-07 ['tropisms-taxes', 'skills'] | Figure 3 shows , commonly known as a freshwater shrimp. Gammarus pulex box Figure 3 A student used a choice chamber to investigate the effect of light
+2-JUN25-08 ['cancer', 'gene-mutation', 'genome-projects'] | A study of cells from a human embryo found that 2.66 × 10 % of the genome of one –7 box cell had changed due to mutation. You can assume that: the gen
+2-JUN25-09 ['dna-probes', 'inheritance'] | Cystic fibrosis (CF) is a recessive inherited disorder caused by a defective CFTR box gene. Table 6 shows the number of people with CF and the estimat
+2-JUN25-10 ['populations-ecosystems'] | Read the following passage. box Tropical rainforests are among the most biologically diverse ecosystems in the world. Their varied plant communities s
+3-SPEC-01 ['populations-ecosystems'] | mark-release-recapture method. To mark the insects they used a fluorescent powder. This powder glows bright red when exposed to ultraviolet (UV) light
+3-SPEC-02 ['carbohydrates', 'studying-cells'] | the position of starch grains in the cells when using an optical (light) microscope. [Extra space] ll. Figure 1 shows a microscopic image of a plant c
+3-SPEC-03 ['digestion', 'carbohydrates', 'cancer'] | wheat. He devised a laboratory model of starch digestion in the human gut. This is the method he used. 1. Volunteers chewed cooked wheat for a set tim
+3-SPEC-04 ['cancer'] | protein in cell-surface membranes. There have been no very effective treatments for this cancer. Dacarbazine is a drug that has been used to treat MM 
+3-SPEC-05 ['nutrient-cycles'] | Scientists investigated the effect of a mycorrhizal fungus on the growth of pea plants with a nitrate fertiliser or an ammonium fertiliser. The fertil
+3-SPEC-06 [] | EITHER . The importance of movement in living organisms OR The importance of receptors in living organisms.
+3-JUN17-01 ['synapses'] | neurotransmitter from vesicles in the presynaptic knob. Describe how. Question 1 continues on the next page The presynaptic knob contains actin filame
+3-JUN17-02 ['prokaryotes-viruses'] | Bacteriophages are viruses that kill bacteria. Figure 2 shows drawings of a bacteriophage and a bacterium. Figure 2 Figure 2 only Using and your own k
+3-JUN17-03 ['nutrient-cycles'] | Farmers use artificial fertilisers to maintain or increase yield from grain-producing crop plants such as wheat. Artificial fertiliser is used to repl
+3-JUN17-04 ['biodiversity', 'skills'] | Ecologists investigated changes in grassland communities on large islands off the coast of Scotland between 1975 and 2010. On each island, they used d
+3-JUN17-05 ['cancer', 'dna-replication', 'atp'] | two Name enzymes involved in the semi-conservative replication of DNA. 1 2 Sometimes, damage occurs during DNA replication. One enzyme involved in rep
+3-JUN17-06 ['recombinant-dna', 'plant-transport', 'osmoregulation'] | A student used a potometer to measure the movement of water through the shoot Figure 5 of a plant. The potometer is shown in . As water is lost from t
+3-JUN17-07 [] | one Write an essay on of the topics below. EITHER The importance of nitrogen-containing substances in biological systems. OR The importance of diffusi
+3-JUN19-01 ['osmoregulation'] | Describe how ultrafiltration occurs in a glomerulus. Glucose and water are reabsorbed by the proximal convoluted tubule of a nephron. Put a tick ( ) i
+3-JUN19-02 ['nutrient-cycles'] | box Describe the role of saprobionts in the nitrogen cycle. One environmental issue arising from the use of fertilisers is eutrophication. Eutrophicat
+3-JUN19-03 ['heart-rate', 'circulation'] | Figure 2 shows a photograph of a dissected heart. box Figure 2 A B Name valve and chamber . A Valve B Chamber two Give safety precautions that should 
+3-JUN19-04 ['nucleic-acids'] | Mitochondrial DNA (mtDNA) is a small circular DNA molecule located in mitochondria. It is 16 569 nucleotides long and contains 37 genes and a control 
+3-JUN19-05 ['tropisms-taxes'] | box The crown-of-thorns starfish (COTS) is one of the main causes of the decline of the world’s coral reefs. Marine biologists used a choice chamber t
+3-JUN19-06 ['cancer'] | Uncontrolled cell division can cause tumours to form. box Figure 7 shows the growth pattern followed by a type of tumour. Figure 7 Figure 7 Use to cal
+3-JUN19-07 [] | one Write an essay on of the topics below. EITHER and The importance of DNA as an information-carrying molecule its use in gene technologies. OR The i
+3-NOV20-01 ['speciation'] | Guppies are small fish. Female guppies are dull in colour. Male guppies can be bright or dull in colour. Scientists investigated the effect of female 
+3-NOV20-02 [] | In northern India, there is a conflict of interests between farmers of livestock (eg cows) box and people trying to conserve ibex (a type of wild goat
+3-NOV20-03 ['immunity', 'prokaryotes-viruses'] | In Europe, viruses have infected a large number of frogs of different species. box The viruses are closely related and all belong to the Ranavirus gro
+3-NOV20-04 ['circulation'] | Table 2 shows information about two types of medicine. box Table 2 Name of Mass of Maximum dose Mass of medicine medicine in one of medicine an sodium
+3-NOV20-05 ['cancer'] | In the UK in 2016, there were 525 048 deaths. Cancer caused 30.4% of all deaths. box Throat cancer caused 5% of all deaths from cancer. Calculate the 
+3-NOV20-06 ['muscle', 'haemoglobin', 'circulation'] | Describe the advantage of the Bohr effect during intense exercise. box A cyclist completed a fitness test on an exercise bike. The intensity of the ex
+3-NOV20-07 [] | one Write an essay on of the topics below. Either The functions of enzymes and their importance in organisms. or The causes and importance of variatio
+3-NOV21-01 ['inheritance', 'hardy-weinberg', 'photosynthesis'] | In one species of squirrel, , fur colour is controlled by one gene, Sciurus carolinensis G B with two codominant alleles. represents the allele for gr
+3-NOV21-02 ['immunity'] | Describe how the human immunodeficiency virus (HIV) is replicated once inside box helper T cells (T cells). H HIV-1 is the most common type of HIV. HI
+3-NOV21-03 ['muscle'] | Scientists investigated movement in adult pine beetles. Adult beetles emerge from box cracks in tree bark. , from the centre of a sample The scientist
+3-NOV21-04 ['energy-ecosystems'] | Freshwater marshes have one of the highest rates of gross primary production ( ) box GPP and net primary production ( ) of all ecosystems. NPP Carbon 
+3-NOV21-05 ['digestion', 'synapses'] | The action of endopeptidases and exopeptidases can increase the rate of protein box digestion. Describe how. As humans age, there is a decrease in bod
+3-NOV21-06 ['carbohydrates', 'dna-probes', 'recombinant-dna'] | Plants transport sucrose from leaves to other tissues for growth and storage. box SUT1 is a sucrose co-transporter protein. Scientists investigated wh
+3-NOV21-07 [] | one Write an essay on of the topics below. Either The importance of complementary shapes of molecules in organisms Or The importance of ions in metabo
+3-JUN22-01 ['proteins', 'haemoglobin'] | Table 1 Amino acids are used to make proteins. shows the R groups of six different amino acids. Table 1 Amino acid R group Amino acid R group Alanine 
+3-JUN22-02 ['receptors'] | Figure 4 shows a diagram of a Pacinian corpuscle. box Figure 4 P Q R Figure 4 Name the structures labelled , and shown in . P Q R Question 2 continues
+3-JUN22-03 ['cell-cycle'] | A student prepared a stained squash of cells from the root tips of garlic to calculate a box mitotic index. He: 1. cut the end 5 mm from 10 garlic roo
+3-JUN22-04 ['genome-projects', 'recombinant-dna'] | Complete the following definitions. box The genome is The proteome is Recombinant DNA technology can involve the transfer of fragments of human DNA in
+3-JUN22-05 ['energy-ecosystems', 'taxonomy'] | Scientists investigated the effect of full sun and shade on the rate of photosynthesis in box a species of shade-tolerant tree. To estimate the rate o
+3-JUN22-06 [] | one Write an essay on of the topics below. Either The uses and importance of ATP in organisms. Or The importance of cycles in biology.
+3-JUN23-01 ['receptors', 'nerve-impulses'] | Describe how stimulation of a Pacinian corpuscle produces a generator potential. Scientists investigated the stimulation of a Pacinian corpuscle in th
+3-JUN23-02 ['respiration'] | A student investigated the effect of different sugars on the rate of respiration in yeast. box Yeast normally respires glucose. shows the method she u
+3-JUN23-03 ['prokaryotes-viruses'] | Below are statements about the structure of prokaryotic cells. four box No prokaryotic cell has DNA that is associated with proteins. 1. No prokaryoti
+3-JUN23-04 ['stem-cells', 'protein-synthesis'] | Following a body injury, bone marrow stem cells move to the site of damage and box undergo cell differentiation. shows how this differentiation occurs
+3-JUN23-05 ['biodiversity'] | Scientists investigated the effect that the release of heated water into a river from a box power station had on the biodiversity of a local fish comm
+3-JUN23-06 ['immunity', 'hardy-weinberg'] | Give types of cell that can stimulate an immune response. two box 1 2 An autoimmune disease causes the immune system to attack healthy body tissues. S
+3-JUN23-07 [] | one Write an essay on of the topics below. Either The importance of interactions between organisms and their environment. Or The importance of membran
+3-JUN24-01 ['immunity', 'populations-ecosystems'] | In the following passage, each numbered space can be filled with a biological term. (1) Each type of cell has specific molecules on its that identify 
+3-JUN24-02 ['tropisms-taxes'] | A student investigated the effect of temperature on the rate of aerobic respiration in box woodlice. shows the apparatus they used. Figure 1 Figure 1 
+3-JUN24-03 ['sa-volume'] | and Describe explain the relationship between surface area to volume ratio of the box human body and metabolic rate. Question 3 continues on the next 
+3-JUN24-04 ['synapses'] | Osteoarthritis (OA) is a disease resulting in joint damage which causes stiffness. box Scientists investigated the use of a drug called pralnacasan to
+3-JUN24-05 ['gene-mutation'] | Leigh syndrome (LS) is a rare, recessive, inherited condition. box LS is caused by a mutation in any one of more than 75 different genes coding for pr
+3-JUN24-06 ['biodiversity', 'populations-ecosystems'] | Define the biological term . population box Question 6 continues on the next page Ecologists monitored the biodiversity of birds in a protected woodla
+3-JUN24-07 [] | one Write an essay on of the topics below. Either Phosphorus-containing substances and their importance in biological systems. Or The mechanisms and i
+3-JUN25-01 ['cell-cycle', 'populations-ecosystems'] | Describe binary fission in bacteria. Question 1 continues on the next page Microbiologists investigated the effect of two temperatures on the populati
+3-JUN25-02 ['osmoregulation'] | Table 1 shows four statements and the names of four parts of a nephron. box Put a tick ( ) in each box where the statement is true for that part of th
+3-JUN25-03 ['populations-ecosystems'] | Tansy, , is a plant that grows in dense patches. The tansy beetle, Tanacetum vulgare box , feeds on, and completes its life cycle on Chrysolina gramin
+3-JUN25-04 ['immunity'] | general structure of an amino acid. Draw the box Which statement describing protein structure is correct? one Tick ( ) box. Proteins with a quaternary
+3-JUN25-05 ['hardy-weinberg'] | Cleft lip and palate (CLP) is a split in the upper lip and/or the roof of the mouth. box CLP is present from birth. CLP can be caused by various genet
+3-JUN25-06 ['gas-exchange'] | A student completed a dissection of an animal gas exchange system. box Figure 5 shows the scientific drawing he produced from his observations. Figure
+3-JUN25-07 [] | one Write an essay on of the topics below. Either The importance of condensation and hydrolysis reactions in biological systems. Or The importance of 

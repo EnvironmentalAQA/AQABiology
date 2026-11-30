@@ -1,0 +1,20 @@
+"""Hand corrections to the automatic topic sorting of real AQA questions (id -> topic slugs, main topic first)."""
+OVERRIDES = {
+    "1-SPEC-11": ["protein-synthesis", "proteins", "digestion"],
+    "1-NOV20-04": ["membranes"],
+    "1-NOV20-10": ["protein-synthesis", "meiosis"],
+    "1-NOV21-10": ["nucleic-acids", "membranes", "prokaryotes-viruses"],
+    "1-JUN22-01": ["eukaryotic-cells", "biodiversity"],
+    "1-JUN22-09": ["plant-transport", "carbohydrates", "digestion"],
+    "1-JUN23-10": ["proteins", "nucleic-acids", "meiosis"],
+    "1-JUN24-07": ["enzymes", "proteins"],
+    "1-JUN24-10": ["studying-cells", "eukaryotic-cells", "atp"],
+    "1-JUN25-10": ["protein-synthesis", "gas-exchange", "circulation"],
+    "2-NOV20-04": ["muscle", "osmoregulation"],
+    "3-NOV20-02": ["populations-ecosystems"],
+    "3-NOV21-03": ["tropisms-taxes"],
+    "3-JUN23-03": ["prokaryotes-viruses", "cell-cycle"],
+    "3-JUN24-02": ["respiration"],
+    "3-JUN25-04": ["proteins", "immunity"],
+    "3-JUN17-06": ["plant-transport", "recombinant-dna", "osmoregulation"],
+}

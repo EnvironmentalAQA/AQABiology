@@ -1,0 +1,21 @@
+# AQA A-level Biology (7402) revision site
+
+Built by `python build.py` into `site/`.
+
+## Old-specification papers
+
+Questions from the AQA Biology 2410 (BIOL1, BIOL2, BIOL4, BIOL5) papers that still test the current specification sit beside the current ones:
+on the topic pages, in an "Older specification papers" section of past.html with one page per paper in `site/old/`,
+and in the paper builder (its old-specification select: current papers first, old ones fill gaps, by default).
+The old PDFs are linked at their source, not copied.
+
+```
+python tools/fetch_legacy.py              # download the old papers + mark schemes listed in bank/legacy_spec.py (official-papers/legacy/)
+python tools/legacy.py                    # split them into questions -> data/legacy_raw.json
+python tools/legacy.py --crops --pdfdata  # question / mark-scheme crops + print data
+python build.py                           # gen/legacy.py matches each question to the current topics
+```
+
+`bank/legacy_spec.py` holds the sources, OFFSPEC patterns (content no longer on the specification, always left out)
+and keyword tweaks; a question is kept only when most of its marks match a current topic. Papers whose marks do not
+add up, or whose mark scheme cannot be matched, are skipped.

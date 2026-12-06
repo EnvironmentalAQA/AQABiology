@@ -47,7 +47,8 @@ def score(text):
     global _KW
     if _KW is None:
         extra = getattr(LS, "EXTRA_KW", {})       # {slug or slug prefix: [(regex, weight)]} - wording the old papers use
-        _KW = [(tp["slug"], [(re.compile(pat, re.I), w) for pat, w in list(tp["kw"]) + [kw for k, v in extra.items() if tp["slug"].startswith(k) for kw in v]])
+        repl = getattr(LS, "REPLACE_KW", {})     # {slug: [(regex, weight)]} - a topic's own keywords do not suit the old papers
+        _KW = [(tp["slug"], [(re.compile(pat, re.I), w) for pat, w in list(repl.get(tp["slug"], tp["kw"])) + [kw for k, v in extra.items() if tp["slug"].startswith(k) for kw in v]])
                for tp in TOPICS]
     t = norm(text)
     out = {}
@@ -160,9 +161,14 @@ def judge(it):
     stem's) score PART_MIN for a current topic, or its wording is close (SIM_MIN) to what the site holds for a topic."""
     S0 = sim()
     pre = getattr(LS, "SHARED_TOPICS", None) if it.get("shared") else None   # e.g. "rm-": research questions on a shared scenario
+    if not pre and getattr(LS, "UNIT_TOPICS", {}).get(it.get("unit")):         # an old unit maps onto known topic families
+        pre = tuple(LS.UNIT_TOPICS[it["unit"]])
     only = (lambda d: {k: v for k, v in d.items() if k.startswith(pre)}) if pre else (lambda d: d)
     score_ = lambda t: only(score(t))
-    S = lambda *a: only(S0(*a))
+    if it.get("unit") in getattr(LS, "KW_ONLY", ()):     # units whose wording resembles current questions on other content
+        S = lambda *a: {}
+    else:
+        S = lambda *a: only(S0(*a))
     st = score_(it["stem"])
     marks, pts, strong = {}, [], 0
     total = sum(max(0, s["marks"]) for s in it["subs"]) or 1
@@ -200,7 +206,7 @@ def judge(it):
                 if ESSAY.search(whole):
                     marks = {t: 2 for t, v in top[:2]}
                 share = 1.0
-    if not marks and pre and not hit:       # a question on the shared scenario: its best topic within the prefix
+    if not marks and pre and it.get("shared") and not hit:       # a question on the shared scenario: its best topic within the prefix
         sm = S(whole)
         slug = max(sm, key=sm.get) if sm else next(t["slug"] for t in TOPICS if t["slug"].startswith(pre))
         marks, pts, share = {slug: max(1, it["marks"])}, [slug] * len(pts), 1.0
@@ -236,15 +242,21 @@ def build():
     raw = json.load(open(RAW, encoding="utf-8"))
     man = json.load(open(MANIFEST, encoding="utf-8")) if os.path.exists(MANIFEST) else {}
     kept, papers = [], []
+    expect = getattr(LS, "EXPECT_TOTAL", None)     # int or {unit: int}: papers that do not add up were split badly
     for rec in raw:
         unit, s = rec["unit"], rec["series"]
+        want = expect.get(unit) if isinstance(expect, dict) else expect
+        if want and sum(i["marks"] for i in rec["items"]) != want:
+            continue
+        if rec["items"] and sum(1 for i in rec["items"] if i.get("ms_page") is not None) < 0.5 * len(rec["items"]):
+            continue                                 # mark scheme could not be matched
         label = f"{series_name(s)} · {rec['unit']} (old spec)"
         qp_url = man.get(rec["qp"], rec["qp"])
         ms_url = man.get(rec["ms"], rec["ms"]) if rec.get("ms") else None
         ins_url = man.get(rec["ins"], rec["ins"]) if rec.get("ins") else None
         allq = []
         for it in rec["items"]:
-            picks, pts, share, hit = judge(it)
+            picks, pts, share, hit = judge({**it, "unit": unit})
             text = re.sub(r"\s+", " ", (it["stem"] + " " + " ".join(sb["text"] for sb in it["subs"]))).strip()
             keep = bool(picks) and share >= KEEP_SHARE and not hit and it["marks"] > 0 and len(text) > 30
             why = ("no longer on the specification" if hit else "does not match current topics closely enough" if not keep else "")

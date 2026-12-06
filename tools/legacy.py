@@ -46,7 +46,7 @@ TOTAL = {"aqa": None,
 LABEL = re.compile(r"^(\d{1,2})(\s*\.)?(?:\s*\(\s*([a-z])\s*\))?(?:\s*\(\s*([ivx]+)\s*\))?(?:\s+(.*))?$")
 PART = re.compile(r"^\(\s*([a-z])\s*\)(?:\s*\(\s*([ivx]+)\s*\))?(?:\s+(.*))?$")
 END = re.compile(r"END OF (THE )?(QUESTIONS|QUESTION PAPER|PAPER|EXAMINATION)|TOTAL FOR PAPER|^Acknowledgement|Copyright Acknowledgements|^ADDITIONAL (ANSWER |PAGE)", re.I)
-NOISE = re.compile(r"physicsandmathstutor|^pmt$|Turn over|^©|Do not write|outside the|^box$|^the box will|^not be scanned|^for marking|^Areas outside|leave\s*blank|^\*|^\(\d{1,2}\)$|^WMP|^PMT|^Page \d|^\d{6,}|"
+NOISE = re.compile(r"physicsandmathstutor|^pmt$|Turn over|^©|Do not write|outside the|^box$|^the box will|^not be scanned|^for marking|^Areas outside|leave\s*blank|^\*|" + (r"^\(\d{1,2}\)$|" if LAYOUT != "edexcel" else "") + r"^WMP|^PMT|^Page \d|^\d{6,}|"
                    r"^Question\s*$|^number$|^Extra space|^\[Extra space\]|There are no questions printed|BLANK PAGE|DO NOT WRITE", re.I)
 DOTS = re.compile(r"^[\s.…_·…]*$|^\d\s*[.…_]{6,}$|^[.…_]{8,}")
 
@@ -342,6 +342,9 @@ def render(doc, regs, path, zoom=1.5, labels=None):
         dr = ImageDraw.Draw(img)
         for bx0, by0, bx1, by1 in dotted_blanks(page, ys, ye):
             dr.rectangle([(bx0 - x0) * zoom, (by0 - ys) * zoom, (bx1 - x0) * zoom, (by1 - ys) * zoom], fill=255)
+        for lpn, (lx, ly, lw, lh) in (labels or []):      # mask question numbers (builder papers renumber them)
+            if lpn == pn and ys - 2 <= ly <= ye:
+                dr.rectangle([(lx - 2 - x0) * zoom, (ly - 2 - ys) * zoom, (lx + lw + 2 - x0) * zoom, (ly + lh + 2 - ys) * zoom], fill=255)
         ims.append(squeeze_img(img, int(16 * zoom)))
     ims = [i for i in ims if i.height > 8]
     if not ims:
@@ -413,7 +416,7 @@ def print_regions(doc, regs, labels):
 
 
 # ----------------------------------------------------------------------------- mark schemes
-MSLAB = re.compile(r"^(?:Question\s*)?(\d{1,2})\s*(?:\.|\(\s*[a-z]|[a-z](?:[ivx]+)?\b|\s+(?-i:[A-Z][a-z])|$)", re.I)
+MSLAB = re.compile(r"^(?:Question\s*|Q\s*)?(\d{1,2})\s*(?:\.|\(\s*[a-z]|[a-z](?:[ivx]+)?\b|\s+(?-i:[A-Z][a-z])|$)", re.I)
 
 
 def parse_ms(path, qnums):
@@ -528,6 +531,9 @@ def main():
             if crops and regs:
                 it["img"] = iid + ".png"
                 it["size"] = render(doc, regs, os.path.join(IMG, it["img"]))
+                if getattr(_LS, "NONUM", False):
+                    os.makedirs(os.path.join(ROOT, "past", "nonum"), exist_ok=True)
+                    render(doc, regs, os.path.join(ROOT, "past", "nonum", it["img"]), labels=labels)
             pq, pms = [], []
             if pdfdata and regs:
                 pq = print_regions(doc, regs, labels)

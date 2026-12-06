@@ -40,7 +40,7 @@ def pmt_files(page, unit, base="https://www.physicsandmathstutor.com/past-papers
             continue
         u = unit
         if isinstance(unit, (list, tuple)):
-            u = next((v for rx, v in unit if re.search(rx, name, re.I)), None)
+            u = next((v for rx, v in unit if re.search(rx, urllib.parse.unquote(href), re.I)), None)   # matched on the whole link
             if not u:
                 continue
         kind = {"insert": "INS", "ins": "INS"}.get(m.group(3).lower(), m.group(3).upper())

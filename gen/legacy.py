@@ -46,7 +46,9 @@ _KW = None
 def score(text):
     global _KW
     if _KW is None:
-        _KW = [(tp["slug"], [(re.compile(pat, re.I), w) for pat, w in tp["kw"]]) for tp in TOPICS]
+        extra = getattr(LS, "EXTRA_KW", {})       # {slug or slug prefix: [(regex, weight)]} - wording the old papers use
+        _KW = [(tp["slug"], [(re.compile(pat, re.I), w) for pat, w in list(tp["kw"]) + [kw for k, v in extra.items() if tp["slug"].startswith(k) for kw in v]])
+               for tp in TOPICS]
     t = norm(text)
     out = {}
     for slug, kws in _KW:
@@ -156,12 +158,16 @@ def papers_of(slug):
 def judge(it):
     """(topics, part_topics, share, offspec_hit).  A part counts as on the specification when its keywords (plus the
     stem's) score PART_MIN for a current topic, or its wording is close (SIM_MIN) to what the site holds for a topic."""
-    st = score(it["stem"])
-    S = sim()
+    S0 = sim()
+    pre = getattr(LS, "SHARED_TOPICS", None) if it.get("shared") else None   # e.g. "rm-": research questions on a shared scenario
+    only = (lambda d: {k: v for k, v in d.items() if k.startswith(pre)}) if pre else (lambda d: d)
+    score_ = lambda t: only(score(t))
+    S = lambda *a: only(S0(*a))
+    st = score_(it["stem"])
     marks, pts, strong = {}, [], 0
     total = sum(max(0, s["marks"]) for s in it["subs"]) or 1
     for s in it["subs"]:
-        sc = score(s["text"])
+        sc = score_(s["text"])
         tot = {k: v + STEM_W * st.get(k, 0) for k, v in sc.items()}
         for k, v in st.items():
             tot.setdefault(k, STEM_W * v)
@@ -194,6 +200,10 @@ def judge(it):
                 if ESSAY.search(whole):
                     marks = {t: 2 for t, v in top[:2]}
                 share = 1.0
+    if not marks and pre and not hit:       # a question on the shared scenario: its best topic within the prefix
+        sm = S(whole)
+        slug = max(sm, key=sm.get) if sm else next(t["slug"] for t in TOPICS if t["slug"].startswith(pre))
+        marks, pts, share = {slug: max(1, it["marks"])}, [slug] * len(pts), 1.0
     if not marks:
         return [], pts, 0.0, hit
     ranked = sorted(marks.items(), key=lambda kv: -kv[1])

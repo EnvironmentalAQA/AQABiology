@@ -21,6 +21,11 @@ from PIL import Image, ImageDraw
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from bank.legacy_spec import LAYOUT
+from bank import legacy_spec as _LS
+# optional: section / topic headings that close the question above them; the heading and any shared material
+# after it (a scenario used by several questions) become the start of the next question
+HEADINGS = re.compile(_LS.HEADINGS, re.I) if getattr(_LS, "HEADINGS", None) else None
+SHARED = re.compile(_LS.SHARED, re.I) if getattr(_LS, "SHARED", None) else None   # headings whose scenario is shared
 try:
     from gen import printimg
 except Exception:
@@ -31,6 +36,7 @@ OUT = os.path.join(ROOT, "data", "legacy_raw.json")
 IMG = os.path.join(ROOT, "past", "img")
 PDFDATA = os.path.join(ROOT, "past", "pdfdata")
 
+PLUS = re.compile(r"(\d{1,2})\s*(?:marks?)?\s*\+\s*(\d{1,2})\s*marks?", re.I)   # "[4 marks + 4 marks]"
 MARK = {"aqa": re.compile(r"[\[(](\d{1,2})\s*marks?[\])]", re.I),
         "ocr": re.compile(r"\[(\d{1,2})\]"),
         "edexcel": re.compile(r"^\((\d{1,2})\)$")}[LAYOUT]
@@ -63,7 +69,25 @@ def lines_of(page):
             x1, y1 = max(s["bbox"][2] for s in sp), max(s["bbox"][3] for s in sp)
             out.append({"t": t, "x": x0, "y": y0, "x1": x1, "y1": y1, "first": sp[0]["text"].strip(), "fx1": sp[0]["bbox"][2],
                         "bold": bool(sp[0]["flags"] & 16) or "Bold" in sp[0]["font"], "W": W, "H": H})
-    out.sort(key=lambda l: (round(l["y"] / 3), l["x"]))
+    out.sort(key=lambda l: (l["y"], l["x"]))
+    rows, row = [], []
+    for l in out:                         # same row = tops within 4pt (labels and text are often a fraction apart)
+        if row and l["y"] - row[0]["y"] > 4:
+            rows.append(row); row = []
+        row.append(l)
+    if row:
+        rows.append(row)
+    out = [l for r in rows for l in sorted(r, key=lambda l: l["x"])]
+    # boxed two-digit question numbers ("0" "1" in separate boxes) -> one label line "01"
+    i = 0
+    while i < len(out) - 1:
+        a, b = out[i], out[i + 1]
+        if (re.fullmatch(r"\d", a["t"]) and re.fullmatch(r"\d", b["first"]) and a["x"] < W * 0.2 and abs(a["y"] - b["y"]) < 3
+                and 0 <= b["x"] - a["x1"] < 25):
+            a.update(t=a["t"] + b["t"], first=a["t"] + b["first"], x1=b["x1"], y1=max(a["y1"], b["y1"]), fx1=b["fx1"], merged=True)
+            del out[i + 1]
+            continue
+        i += 1
     return out
 
 
@@ -76,6 +100,8 @@ def body(page, ls):
 
 def number_box(page, l, qn):
     """Bounding box of just the question-number digits at the start of a label line (for renumbering)."""
+    if l.get("merged"):
+        return (l["x"], l["y"], l["fx1"] - l["x"], l["y1"] - l["y"])
     if page.rotation:
         return (l["x"], l["y"], min(14.0, l["fx1"] - l["x"]), l["y1"] - l["y"])
     rd = page.get_text("rawdict", clip=pymupdf.Rect(l["x"] - 2, l["y"] - 2, l["fx1"] + 2, l["y1"] + 2))
@@ -113,6 +139,9 @@ def parse_qp(path):
     doc = pymupdf.open(path)
     qs, cur, part, qx = [], None, None, None
     ended = False
+    pending, pre_text, pre_pages = None, "", {}
+    ctx, ctx_src = None, None
+    shared = False      # a long shared scenario after a heading: shown again with every later question until the next heading
     for pn in range(1, len(doc)):
         if ended:
             break
@@ -131,6 +160,11 @@ def parse_qp(path):
                 break
             W = l["W"]
             m = LABEL.match(l["first"]) if l["x"] < W * 0.2 else None
+            if HEADINGS and cur and not m and HEADINGS.search(l["t"]) and pending is None:
+                pending = (pn, l["y"])
+                cur["end"] = pending
+                ctx = None
+                shared = bool(SHARED and SHARED.search(l["t"]))
             if m:
                 rest = (m.group(5) or "").strip()
                 if l["first"] != l["t"]:
@@ -152,10 +186,19 @@ def parse_qp(path):
                     if qx is None:
                         qx = l["x"]
                     if cur is None or n != cur["q"]:
-                        cur = {"q": n, "start": (pn, l["y"]), "label": (pn, number_box(page, l, n)), "parts": [], "stem": "", "marks_total": None,
-                               "pages": {}, "labels": []}
+                        if pending:
+                            ctx = ({"start": pending, "end": (pn, l["y"]), "pages": {k: list(v) for k, v in pre_pages.items()}, "text": pre_text}
+                                   if shared and len(pre_text) > 250 else None)
+                            ctx_src = n
+                        cur = {"q": n, "start": pending or (pn, l["y"]), "label": (pn, number_box(page, l, n)), "parts": [], "stem": pre_text,
+                               "marks_total": None, "pages": pre_pages, "labels": []}
                         qs.append(cur)
                         part = None
+                        if ctx and (n == ctx_src or not pending):
+                            cur["shared"] = True           # under a shared scenario: classified by its own wording
+                            if n != ctx_src:
+                                cur["ctx"] = ctx
+                        pending, pre_text, pre_pages = None, "", {}
                     else:
                         cur["labels"].append((pn, number_box(page, l, n)))
                     if letter:
@@ -164,6 +207,12 @@ def parse_qp(path):
                         part = cur["parts"][-1]
                     l = dict(l, t=rest)
             if cur is None:
+                continue
+            if pending:
+                pg = pre_pages.setdefault(pn, [l["y"], l["y1"]])
+                pg[1] = max(pg[1], l["y1"])
+                if not DOTS.match(l["t"]):
+                    pre_text += " " + l["t"]
                 continue
             pm = PART.match(l["t"]) if l["x"] < W * 0.3 else None
             if pm and is_letter(pm.group(1), cur):
@@ -181,6 +230,7 @@ def parse_qp(path):
                 if tm:
                     cur["marks_total"] = int(tm.group(1))
                     t = TOTAL.sub("", t)
+            t = PLUS.sub(lambda m: f"{int(m.group(1)) + int(m.group(2))} marks", t)
             mk = [int(x) for x in MARK.findall(t)] if LAYOUT != "edexcel" else ([int(MARK.match(t).group(1))] if MARK.match(t) and l["x"] > W * 0.7 else [])
             if mk:
                 (part if part else cur).setdefault("marks", 0)
@@ -240,7 +290,7 @@ def dotted_blanks(page, y0, y1):
 
 
 def regions(doc, q):
-    out = []
+    out = regions(doc, q["ctx"]) if q.get("ctx") else []
     p0, y0 = q["start"]
     p1, y1 = q.get("end", (max(q["pages"]), None))
     for pn in range(p0, p1 + 1):
@@ -363,7 +413,7 @@ def print_regions(doc, regs, labels):
 
 
 # ----------------------------------------------------------------------------- mark schemes
-MSLAB = re.compile(r"^(?:Question\s*)?(\d{1,2})\s*(?:\.|\(\s*[a-z]|[a-z](?:[ivx]+)?\b|$)", re.I)
+MSLAB = re.compile(r"^(?:Question\s*)?(\d{1,2})\s*(?:\.|\(\s*[a-z]|[a-z](?:[ivx]+)?\b|\s+(?-i:[A-Z][a-z])|$)", re.I)
 
 
 def parse_ms(path, qnums):
@@ -472,7 +522,7 @@ def main():
                 stem = ""
             else:
                 stem = re.sub(r"\s+", " ", q["stem"]).strip()
-            it = {"id": iid, "q": q["q"], "marks": q["marks"], "stem": stem, "subs": subs,
+            it = {"id": iid, "q": q["q"], "marks": q["marks"], "stem": stem, "subs": subs, "shared": bool(q.get("shared")),
                   "page": regs[0][0] + 1 if regs else q["start"][0] + 1, "pages": sorted({r[0] + 1 for r in regs})}
             labels = [q["label"]] + q["labels"]
             if crops and regs:

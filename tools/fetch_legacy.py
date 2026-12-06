@@ -5,7 +5,10 @@
 
 Sources (SOURCES in bank/legacy_spec.py) are either
   ("pmt", "<subject path>/<unit page>", "UNIT")  - a Physics & Maths Tutor past-paper page; every
-                                                    "<Month> <Year> QP|MS - ..." PDF on it is taken, or
+                                                    "<Month> <Year> QP|MS - ..." PDF on it is taken,
+  ("pmt", "<page>", [(regex, "UNIT"), ...])      - the same, but each file name is matched against the regexes
+                                                    and goes to the first unit that matches (unmatched files skipped),
+  ("pmtdir", "<page>", ...)                       - as "pmt" for PMT's other page style (/<page>/ under the site root), or
   ("url", "<pdf url>", "UNIT", "QP|MS|INS", "SERIES") - one file.
 Files are saved as LEG-<UNIT>-<KIND>-<SERIES>.pdf with a manifest (name -> source url) so the site can link the
 original.  Only PDFs are fetched; nothing is executed."""
@@ -27,17 +30,22 @@ def get(url, binary=False):
     return b if binary else b.decode("utf-8", "replace")
 
 
-def pmt_files(page, unit):
-    html = get("https://www.physicsandmathstutor.com/past-papers/" + page.strip("/") + "/")
+def pmt_files(page, unit, base="https://www.physicsandmathstutor.com/past-papers/"):
+    html = get(base + page.strip("/") + "/")
     out = []
     for href in sorted(set(re.findall(r'href="(https://pmt\.physicsandmathstutor\.com/download/[^"]+\.pdf)"', html))):
         name = urllib.parse.unquote(href.rsplit("/", 1)[1])
         m = re.match(r"(January|February|March|May|June|October|November|Summer|Winter)\s+(\d{4})\s+(QP|MS|Insert|INS)\b", name, re.I)
         if not m:
             continue
+        u = unit
+        if isinstance(unit, (list, tuple)):
+            u = next((v for rx, v in unit if re.search(rx, name, re.I)), None)
+            if not u:
+                continue
         kind = {"insert": "INS", "ins": "INS"}.get(m.group(3).lower(), m.group(3).upper())
         series = MONTHS[m.group(1).lower()] + m.group(2)[2:]
-        out.append((href, unit, kind, series))
+        out.append((href, u, kind, series))
     return out
 
 
@@ -46,6 +54,9 @@ def plan():
     for src in SOURCES:
         if src[0] == "pmt":
             todo += pmt_files(src[1], src[2])
+            time.sleep(1)
+        elif src[0] == "pmtdir":
+            todo += pmt_files(src[1], src[2], "https://www.physicsandmathstutor.com/")
             time.sleep(1)
         elif src[0] == "url":
             todo.append((src[1], src[2], src[3], src[4]))

@@ -363,7 +363,7 @@ def print_regions(doc, regs, labels):
 
 
 # ----------------------------------------------------------------------------- mark schemes
-MSLAB = re.compile(r"^(?:Question\s*)?(\d{1,2})\s*(?:\.|\(\s*[a-z]|[a-z]\b|$)", re.I)
+MSLAB = re.compile(r"^(?:Question\s*)?(\d{1,2})\s*(?:\.|\(\s*[a-z]|[a-z](?:[ivx]+)?\b|$)", re.I)
 
 
 def parse_ms(path, qnums):

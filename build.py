@@ -32,7 +32,13 @@ def load_bank():
         ms += getattr(mod, "MCQS", [])
         es += getattr(mod, "ESSAYS", [])
         for n in getattr(mod, "NOTES", []):
-            notes[n.topic] = n
+            if n.topic in notes:                      # later files (notes_x_*) extend a topic's notes
+                old = notes[n.topic]
+                old.sections += n.sections
+                old.keys += n.keys
+                old.mistakes += n.mistakes
+            else:
+                notes[n.topic] = n
     return qs, ms, es, notes
 
 

@@ -7,6 +7,7 @@
 Inputs: bank/*.py (QUESTIONS, MCQS, ESSAYS, NOTES), bank/topics.py, data/past.json (tools/past.py),
 official-papers/ (tools/fetch_aqa.py), past/img (tools/past.py --crops).
 Output: site/  (never edit by hand)."""
+import copy
 import argparse, importlib, json, os, pkgutil, re, shutil, sys
 from collections import Counter, defaultdict
 
@@ -32,7 +33,13 @@ def load_bank():
         ms += getattr(mod, "MCQS", [])
         es += getattr(mod, "ESSAYS", [])
         for n in getattr(mod, "NOTES", []):
-            notes[n.topic] = n
+            if n.topic in notes:                      # later files (notes_x_*) extend a topic's notes
+                old = notes[n.topic]
+                old.sections += n.sections
+                old.keys += n.keys
+                old.mistakes += n.mistakes
+            else:
+                notes[n.topic] = copy.deepcopy(n)            # copy: load_bank runs more than once
     return qs, ms, es, notes
 
 
@@ -194,6 +201,12 @@ def main():
                 pdf.build_ms(base + "-MS.pdf", title, "Topic questions", tq, footer=f"7402 topic {t['code']} mark scheme")
             pdfs = [("Topic questions (PDF)", f"pdf/topic/{s}-QP.pdf"), ("Mark scheme (PDF)", f"pdf/topic/{s}-MS.pdf")]
         open(os.path.join(SITE, "topic", f"{s}.html"), "w", encoding="utf-8").write(site.topic_page(t, tq, tm, tp, notes.get(s), pdfs, tes))
+        if notes.get(s):                                   # top-level Notes section
+            os.makedirs(os.path.join(SITE, "notes"), exist_ok=True)
+            open(os.path.join(SITE, "notes", f"{s}.html"), "w", encoding="utf-8").write(site.notes_topic_page(t, notes[s]))
+        if t is TOPICS[-1]:
+            open(os.path.join(SITE, "notes.html"), "w", encoding="utf-8").write(site.notes_index_page(notes))
+
         per_topic[s] = {"q": len(tq), "m": len(tm), "past": len(tp), "notes": s in notes, "ids": [q.id for q in tq] + [m.id for m in tm] + [it["id"] for it in tp]}
         print(f"  {t['code']:8s} {s:24s} {len(tq):3d} Q {len(tm):3d} checks {len(tp):3d} AQA {'notes' if s in notes else '-----'}")
 

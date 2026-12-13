@@ -20,7 +20,7 @@ NOTES = [
         "Krebs cycle: acetyl CoA combines with a 4C molecule to form 6C; series of oxidation–reduction reactions regenerates the 4C, producing ATP, reduced NAD and FAD, and CO₂.",
         "Oxidative phosphorylation (inner membrane): electrons from reduced NAD/FAD pass along the electron transfer chain; energy pumps protons into the intermembrane space; protons diffuse through ATP synthase; oxygen is the final electron acceptor, forming water.",
         "Anaerobic: pyruvate reduced to lactate (animals) or ethanol and CO₂ (plants, yeast), regenerating NAD so glycolysis continues.",
-        "Respiratory substrates: lipids and proteins can be respired; different respiratory quotients.",
+        "Respiratory substrates: lipids and proteins can be respired (glycerol, fatty acids and amino acids enter at different points).",
     ], ("Explain why oxygen is needed for the production of ATP in oxidative phosphorylation (3)", [
         "Oxygen is the final electron acceptor.",
         "Combines with electrons and protons to form water.",

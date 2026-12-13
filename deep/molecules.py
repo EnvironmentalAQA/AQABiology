@@ -131,7 +131,7 @@ DEEP = [
                  ["Strands", "Double, helix", "Single, linear", "Single, folded (clover-leaf) with H bonds"],
                  ["Sugar / bases", "Deoxyribose; T", "Ribose; U", "Ribose; U"],
                  ["Key feature", "Genes, introns", "Codons", "Anticodon + amino acid binding site"],
-                 ["Length", "Very long", "Short-ish (one gene)", "About 80 nucleotides, all the same length"],
+                 ["Length", "Very long", "Short-ish (one gene)", "Short (a small number of nucleotides)"],
              ]),
              ("model", "Describe how a polypeptide is formed by translation of mRNA.", 6, [
                  "mRNA attaches to a ribosome (at the start codon).",

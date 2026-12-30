@@ -14,6 +14,7 @@ python tools/fetch_legacy.py              # download the old papers + mark schem
 python tools/legacy.py                    # split them into questions -> data/legacy_raw.json
 python tools/legacy.py --crops --pdfdata  # question / mark-scheme crops + print data
 python build.py                           # gen/legacy.py matches each question to the current topics
+python tools/context.py                   # after build.py: re-cut the questions in data/context.json so each shows its own scenario / insert page
 ```
 
 `bank/legacy_spec.py` holds the sources, OFFSPEC patterns (content no longer on the specification, always left out)

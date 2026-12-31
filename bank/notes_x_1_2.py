@@ -19,7 +19,7 @@ NOTES = [
         ]),
         ("Accuracy, precision and uncertainty", [
             "<b>Accurate</b>: close to the true value. <b>Precise</b>: repeat readings close to each other (small range or small standard deviation).",
-            "Uncertainty of a reading = ± half the smallest division; percentage uncertainty = uncertainty ÷ reading × 100. Using a larger volume or a longer time reduces percentage uncertainty.",
+            "Uncertainty of a reading (one judgement, e.g. thermometer) = ± half the smallest division; of a measurement (two judgements, e.g. both ends of a ruler) = ± one division; percentage uncertainty = uncertainty ÷ reading × 100. Using a larger volume or a longer time reduces percentage uncertainty.",
             "Overlapping standard deviation (or 95% confidence interval) bars suggest the difference between means is probably due to chance and is not significant. Non-overlapping bars suggest a real difference – but only a statistical test confirms it.",
         ]),
         ("Choosing a statistical test", [

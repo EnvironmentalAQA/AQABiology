@@ -28,7 +28,7 @@ QUESTIONS = [
       parts=[
           P("Complete <b>Table 1</b>.", 3,
             ["Amylose: α-glucose <b>and</b> (1–4) glycosidic;", "Polypeptide: amino acid;", "DNA: phosphodiester;",
-             "All four cells needed for 3 marks; two correct cells = 1 mark per row", "Reject 'glucose' alone"], d=1),
+             "Both cells needed for the amylose mark", "Reject 'glucose' alone"], d=1),
           P("A protein contains 4 polypeptide chains with 146, 146, 141 and 141 amino acids. How many water molecules are released when these "
             "polypeptides are formed from free amino acids?", 1, ["570;"], d=3, unit="", answer="570"),
           P("Explain why a triglyceride is <b>not</b> a polymer even though it is formed by condensation reactions.", 2,
@@ -97,7 +97,7 @@ QUESTIONS = [
             ["Hydrogen / ionic bonds (in tertiary structure) break;", "Active site changes shape / enzyme denatured;",
              "Substrate no longer fits / not complementary / no E–S complexes;"], d=2),
           P("Suggest how the students could find the optimum temperature more precisely.", 1,
-            ["Repeat at smaller temperature intervals between 40 and 50 °C (e.g. 1 or 2 °C);"], d=2),
+            ["Repeat at smaller temperature intervals between 30 and 50 °C (e.g. 1 or 2 °C);"], d=2),
       ]),
     # ------------------------------------------------------------------ 3.1.5.1 nucleic acids
     Q("1-NUC-02", "nucleic-acids", title="Base pairing and base proportions",

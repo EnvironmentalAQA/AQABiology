@@ -6,7 +6,7 @@ NOTES = [
         ("Variables and controls", ["Independent variable: the one you change. Dependent: the one you measure. Control variables: kept the same because they would affect the dependent variable.",
                                     "A control experiment shows the effect is due to the independent variable (e.g. boiled enzyme, water instead of antibiotic)."]),
         ("Quality of data", ["Accuracy: close to the true value. Precision: repeats close together. Repeatable: same person gets similar results; reproducible: others do too.",
-                             "Percentage uncertainty = uncertainty ÷ measured value × 100; uncertainty is usually ± half the smallest division.",
+                             "Percentage uncertainty = uncertainty ÷ measured value × 100; uncertainty is ± half the smallest division for a single reading (e.g. a thermometer), but ± one whole division for a length on a ruler, because both ends are judged.",
                              "Means hide spread: standard deviation shows spread around the mean; error bars of ±2 SD contain about 95% of the data. Overlapping bars suggest a difference may be due to chance."]),
         ("Statistics", ["Null hypothesis: there is no difference / no correlation / no association.",
                         "Chi-squared: observed vs expected frequencies (genetic ratios). Student's t-test: compare two means. Spearman's rank / correlation coefficient: relationship between two variables.",

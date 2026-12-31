@@ -176,7 +176,7 @@ QUESTIONS = [
           P("Both hedgerows have the same species richness. Explain why the index of diversity is more useful than species richness for comparing them.", 2,
             ["Species richness only counts the number of species;", "Index of diversity also takes into account the number of individuals of each species / evenness;"], d=2),
           P("Suggest why the hedgerow with the higher index of diversity is likely to be more stable.", 1,
-            ["More species so more complex food webs / more niches / less affected by loss of one species;"], d=3),
+            ["Not dominated by one species so more complex food webs / more niches / less affected by loss of one species;"], d=3),
       ]),
     Q("4-BIO-03", "biodiversity", title="Farming and biodiversity",
       parts=[

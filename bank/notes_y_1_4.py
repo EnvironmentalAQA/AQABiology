@@ -153,7 +153,7 @@ NOTES = [
     ])),
     D("digestion", [
         "Carbohydrates: amylase hydrolyses starch to maltose; membrane-bound disaccharidases (maltase, sucrase, lactase) hydrolyse disaccharides to monosaccharides.",
-        "Lipids: bile salts emulsify into micelles; lipase hydrolyses triglycerides to monoglycerides and fatty acids; reassembled in the epithelial cells into chylomicrons.",
+        "Lipids: bile salts emulsify lipids into small droplets; lipase hydrolyses triglycerides to monoglycerides and fatty acids, which are carried to the epithelial cells in micelles; reassembled into triglycerides and packaged into chylomicrons.",
         "Proteins: endopeptidases (internal peptide bonds), exopeptidases (terminal), dipeptidases.",
     ]),
     D("haemoglobin", [

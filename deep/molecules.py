@@ -169,7 +169,7 @@ DEEP = [
                  ("What a left shift means", "Higher affinity: Hb <b>loads O₂ at lower pO₂</b>. Useful where O₂ is scarce (fetus taking O₂ from maternal blood, high altitude, burrows, mud)."),
                  ("Small, active animals", "High metabolic rate and large SA:V lose heat fast; their Hb is right-shifted so O₂ is released easily for rapid respiration."),
              ]),
-             ("tip", "Always quote numbers from the graph: “at 4 kPa, normal Hb is about 55% saturated but the right-shifted curve is about 35%, so 20% more O₂ is released”. Data use is what separates A from A*."),
+             ("tip", "Always quote numbers from the graph: “at 4 kPa, normal Hb is about 59% saturated but the right-shifted curve is about 38%, so about 20% more O₂ is released”. Data use is what separates A from A*."),
              ("model", "Explain the advantage of fetal haemoglobin having a dissociation curve to the left of adult haemoglobin.", 3, [
                  "Fetal Hb has a higher affinity for oxygen than adult Hb.",
                  "So it can load oxygen at the low partial pressure found in the placenta.",

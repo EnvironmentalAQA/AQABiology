@@ -96,7 +96,7 @@ SYN_CAPS = [
     "ACh binds to <b>receptors</b> on the postsynaptic membrane, opening <b>Na⁺ channels</b>. Na⁺ diffuses in and depolarises the membrane; "
     "if enough Na⁺ enters to reach threshold (spatial or temporal summation), an action potential is generated.",
     "<b>Acetylcholinesterase</b> hydrolyses ACh into choline and ethanoic acid, which diffuse back and are taken up; <b>ATP</b> is used to resynthesise ACh. "
-    "Removing ACh stops continuous stimulation and makes transmission <b>unidirectional</b> with the receptors only on the postsynaptic side.",
+    "Removing ACh stops continuous stimulation. Transmission is <b>unidirectional</b> because ACh is released only from the presynaptic knob and its receptors are only on the postsynaptic membrane.",
 ]
 
 # ---------------------------------------------------------------- cross-bridge cycle
